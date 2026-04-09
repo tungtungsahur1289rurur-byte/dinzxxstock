@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>DINZXX STORE - Manajemen Barang Owner</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f6f9fc 0%, #eef2f7 100%);
+            min-height: 100vh;
+            padding: 30px 20px 50px;
+        }
+
+        /* container utama */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header toko */
+        .store-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .store-header h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e2a3a, #0f172a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .store-header h1 i {
+            background: none;
+            color: #f97316;
+            margin-right: 8px;
+        }
+
+        .badge-owner {
+            display: inline-block;
+            background: #f97316;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 40px;
+            margin-top: 12px;
+            box-shadow: 0 4px 8px rgba(249,115,22,0.2);
+        }
+
+        /* panel owner (form) */
+        .owner-panel {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            padding: 28px 30px;
+            margin-bottom: 45px;
+            transition: all 0.2s;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .panel-title {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .panel-title i {
+            color: #f97316;
+            font-size: 1.8rem;
+        }
+
+        .sub-panel {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            border-left: 3px solid #f97316;
+            padding-left: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        .input-field label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .input-field input, .input-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            transition: 0.2s;
+            background: #fefefe;
+            outline: none;
+        }
+
+        .input-field input:focus, .input-field textarea:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 3px rgba(249,115,22,0.2);
+        }
+
+        .input-field textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .btn-primary {
+            background: #f97316;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(249,115,22,0.3);
+        }
+
+        .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 18px -8px rgba(249,115,22,0.5);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: scale(0.97);
+        }
+
+        /* produk grid */
+        .products-section {
+            margin-top: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .product-count {
+            background: #e2e8f0;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #0f172a;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+            transition: all 0.25s ease;
+            border: 1px solid #f1f5f9;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 24px 32px -16px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-img {
+            background: #f1f5f9;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #475569;
+        }
+
+        .product-info {
+            padding: 20px 18px 22px;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #f97316;
+            margin: 10px 0 8px;
+        }
+
+        .product-desc {
+            color: #475569;
+            font-size: 0.85rem;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            background: #ffffffcc;
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 50px 20px;
+            text-align: center;
+            color: #64748b;
+            font-size: 1.2rem;
+            border: 2px dashed #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 55px;
+            color: #5b6e8c;
+            font-size: 0.8rem;
+            border-top: 1px solid #dce3ec;
+            padding-top: 25px;
+        }
+
+        @media (max-width: 650px) {
+            .owner-panel {
+                padding: 20px;
+            }
+            .form-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .store-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header Toko -->
+    <div class="store-header">
+        <h1><i class="fas fa-store"></i> DINZXX STORE</h1>
+        <div class="badge-owner">
+            <i class="fas fa-crown"></i> Mode Owner — Kelola Barang
+        </div>
+        <p style="margin-top: 12px; color: #475569;">Tambah / hapus produk langsung oleh pemilik toko</p>
+    </div>
+
+    <!-- Panel Owner: Tambah Barang -->
+    <div class="owner-panel">
+        <div class="panel-title">
+            <i class="fas fa-plus-circle"></i> 
+            <span>Posting Baru</span>
+        </div>
+        <div class="sub-panel">
+            Owner dapat menambahkan produk dengan gambar, nama, harga, dan deskripsi.
+        </div>
+
+        <form id="productForm">
+            <div class="form-group">
+                <div class="input-field">
+                    <label><i class="fas fa-tag"></i> Nama Barang</label>
+                    <input type="text" id="productName" placeholder="Contoh: Sepatu Premium" required>
+                </div>
+                <div class="input-field">
+                    <label><i class="fas fa-dollar-sign"></i> Harga (Rp)</label>
+                    <input type="number" id="productPrice" placeholder="Harga dalam Rupiah" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <div class="input-field">
+                    <label><i class="fas fa-image"></i> URL Gambar (Icon / Foto)</label>
+                    <input type="text" id="productImage" placeholder="https://via.placeholder.com/200?text=DINZXX">
+                </div>
+                <div class="input-field">
+                    <label><i class="fas fa-align-left"></i> Deskripsi</label>
+                    <textarea id="productDesc" placeholder="Deskripsi barang... (wajib diisi)" required></textarea>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Tambah Barang</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Daftar Produk (dikelola owner) -->
+    <div class="products-section">
+        <div class="section-header">
+            <h2><i class="fas fa-boxes"></i> Koleksi Barang</h2>
+            <div class="product-count" id="productCount">0 item</div>
+        </div>
+        <div id="productsContainer" class="product-grid">
+            <!-- produk akan di render via js -->
+            <div class="empty-state">
+                <i class="fas fa-cube" style="font-size: 2.5rem; opacity: 0.6; margin-bottom: 12px; display: block;"></i>
+                Belum ada barang. Owner silakan tambah produk pertama!
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-shield-alt"></i> DINZXX STORE — Manajemen eksklusif oleh Owner | Tambah & Hapus barang
+    </footer>
+</div>
+
+<script>
+    // ======================== DATA PRODUK ==========================
+    // Data awal akan disimpan di localStorage dengan key 'dinzxx_products'
+    // Struktur: array of objects { id, name, price, description, imageUrl, createdAt }
+    // Owner bisa menambah dan menghapus.
+    
+    let products = [];
+
+    // Key local storage
+    const STORAGE_KEY = "DINZXX_STORE_PRODUCTS";
+
+    // Fungsi load dari localStorage
+    function loadProductsFromStorage() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+            try {
+                products = JSON.parse(stored);
+                // pastikan setiap item memiliki properti yang diperlukan
+                if (!Array.isArray(products)) products = [];
+            } catch(e) { products = []; }
+        } 
+        // Jika tidak ada data atau kosong, beri contoh produk awal biar tidak kosong (optional, tapi biar menarik)
+        if (!products || products.length === 0) {
+            // Contoh produk awal untuk memudahkan owner melihat tampilan (bisa dihapus owner nanti)
+            products = [
+                {
+                    id: Date.now() + 101,
+                    name: "DINZXX Hoodie Exclusive",
+                    price: 289000,
+                    description: "Hoodie premium dengan bahan cotton combed 30s, sablon berkualitas tinggi, nyaman dipakai sehari-hari.",
+                    imageUrl: "https://img.icons8.com/color/240/hoodie.png",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 102,
+                    name: "Sepatu Retro DINZXX",
+                    price: 459000,
+                    description: "Sepatu sneakers klasik, sol empuk, desain timeless. Cocok untuk gaya kasual.",
+                    imageUrl: "https://img.icons8.com/color/240/sneakers.png",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 103,
+                    name: "Jam Tangan Sport",
+                    price: 199000,
+                    description: "Jam tangan digital tahan air, tampilan modern, bonus tali tambahan.",
+                    imageUrl: "https://img.icons8.com/color/240/clock.png",
+                    createdAt: new Date().toISOString()
+                }
+            ];
+            saveProductsToStorage();
+        }
+        renderProducts();
+    }
+
+    // Simpan ke localStorage
+    function saveProductsToStorage() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    // Render semua produk ke grid, sekaligus update jumlah
+    function renderProducts() {
+        const container = document.getElementById('productsContainer');
+        const countSpan = document.getElementById('productCount');
+        if (!container) return;
+
+        if (!products.length) {
+            container.innerHTML = `<div class="empty-state">
+                <i class="fas fa-cube" style="font-size: 2.5rem; opacity: 0.6; margin-bottom: 12px; display: block;"></i>
+                Belum ada barang. Owner silakan tambah produk pertama!
+            </div>`;
+            countSpan.innerText = `0 item`;
+            return;
+        }
+
+        // generate card
+        let html = '';
+        products.forEach(product => {
+            // format harga ke rupiah
+            const formattedPrice = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(product.price);
+            // gambar fallback jika imageUrl kosong atau tidak valid
+            let imgSrc = product.imageUrl && product.imageUrl.trim() !== '' ? product.imageUrl : 'https://img.icons8.com/fluency/240/shopping-bag.png';
+            
+            html += `
+                <div class="product-card" data-id="${product.id}">
+                    <div class="product-img">
+                        <img src="${imgSrc}" alt="${escapeHtml(product.name)}" style="width: 100px; height: 100px; object-fit: contain;" onerror="this.onerror=null; this.src='https://img.icons8.com/color/240/box-important.png';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-title">${escapeHtml(product.name)}</div>
+                        <div class="product-price">${formattedPrice}</div>
+                        <div class="product-desc">${escapeHtml(product.description)}</div>
+                        <div class="card-actions">
+                            <button class="btn-danger delete-product" data-id="${product.id}">
+                                <i class="fas fa-trash-alt"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+        countSpan.innerText = `${products.length} item`;
+
+        // Pasang event listener untuk semua tombol hapus (setelah render)
+        document.querySelectorAll('.delete-product').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const productId = parseInt(btn.getAttribute('data-id'));
+                if (confirm('Yakin ingin menghapus barang ini? Tindakan ini permanen.')) {
+                    deleteProductById(productId);
+                }
+            });
+        });
+    }
+
+    // Fungsi delete produk berdasarkan ID
+    function deleteProductById(id) {
+        const initialLength = products.length;
+        products = products.filter(product => product.id !== id);
+        if (products.length === initialLength) {
+            // tidak ada perubahan
+            return;
+        }
+        saveProductsToStorage();
+        renderProducts();
+        // (opsional) efek notifikasi sederhana
+        showToast('Barang berhasil dihapus', '#ef4444');
+    }
+
+    // Fungsi tambah produk
+    function addProduct(name, price, description, imageUrl) {
+        // validasi sederhana
+        if (!name || name.trim() === '') {
+            showToast('Nama barang harus diisi!', '#f97316');
+            return false;
+        }
+        if (!price || isNaN(parseFloat(price)) || parseFloat(price) <= 0) {
+            showToast('Harga harus angka positif!', '#f97316');
+            return false;
+        }
+        if (!description || description.trim() === '') {
+            showToast('Deskripsi barang wajib diisi', '#f97316');
+            return false;
+        }
+        
+        const newProduct = {
+            id: Date.now(),
+            name: name.trim(),
+            price: parseFloat(price),
+            description: description.trim(),
+            imageUrl: imageUrl ? imageUrl.trim() : 'https://img.icons8.com/color/240/product.png',
+            createdAt: new Date().toISOString()
+        };
+        products.unshift(newProduct); // produk baru muncul di awal
+        saveProductsToStorage();
+        renderProducts();
+        showToast(`"${newProduct.name}" berhasil ditambahkan!`, '#10b981');
+        return true;
+    }
+
+    // Helper sederhana notifikasi (toast kecil)
+    function showToast(message, bgColor = '#0f172a') {
+        // Buat elemen toast sementara jika belum ada
+        let toast = document.getElementById('dynamicToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'dynamicToast';
+            toast.style.position = 'fixed';
+            toast.style.bottom = '25px';
+            toast.style.left = '50%';
+            toast.style.transform = 'translateX(-50%)';
+            toast.style.backgroundColor = bgColor;
+            toast.style.color = 'white';
+            toast.style.padding = '12px 24px';
+            toast.style.borderRadius = '50px';
+            toast.style.fontWeight = '600';
+            toast.style.fontSize = '0.9rem';
+            toast.style.zIndex = '9999';
+            toast.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+            toast.style.backdropFilter = 'blur(4px)';
+            toast.style.transition = 'opacity 0.2s';
+            toast.style.opacity = '0';
+            document.body.appendChild(toast);
+        }
+        toast.style.backgroundColor = bgColor;
+        toast.textContent = message;
+        toast.style.opacity = '1';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, 2600);
+    }
+
+    // simple escape html untuk mencegah XSS
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // Event submit form tambah barang
+    const form = document.getElementById('productForm');
+    if (form) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('productName');
+            const priceInput = document.getElementById('productPrice');
+            const descInput = document.getElementById('productDesc');
+            const imgInput = document.getElementById('productImage');
+
+            let name = nameInput ? nameInput.value : '';
+            let price = priceInput ? priceInput.value : '';
+            let description = descInput ? descInput.value : '';
+            let imageUrl = imgInput ? imgInput.value : '';
+
+            const success = addProduct(name, price, description, imageUrl);
+            if (success) {
+                // reset form setelah berhasil
+                if (nameInput) nameInput.value = '';
+                if (priceInput) priceInput.value = '';
+                if (descInput) descInput.value = '';
+                if (imgInput) imgInput.value = '';
+                // fokus ke nama lagi
+                nameInput.focus();
+            }
+        });
+    }
+
+    // inisialisasi data dan render
+    loadProductsFromStorage();
+
+    // Menambahkan validasi ekstra jika tombol hapus di-dynamic, namun sudah via event delegation
+    // Namun karena tombol hapus di-render ulang setiap render, event sudah dilampirkan setelah render.
+    // Untuk memastikan jika ada tombol yang tertinggal, kita bisa menggunakan event delegation dari container,
+    // tapi cara di atas sudah aman karena delete listener dipasang ulang setiap render.
+    // Double protection: event delegation untuk keandalan (tapi tidak bentrok)
+    document.getElementById('productsContainer')?.addEventListener('click', (e) => {
+        const deleteBtn = e.target.closest('.delete-product');
+        if (deleteBtn) {
+            const idAttr = deleteBtn.getAttribute('data-id');
+            if (idAttr) {
+                const productId = parseInt(idAttr);
+                if (confirm('Hapus produk ini? (Owner)')) {
+                    deleteProductById(productId);
+                }
+            }
+            e.preventDefault();
+        }
+    });
+    
+    // Manual trigger jika ada interaksi pertama kali
+    window.addEventListener('load', () => {
+        // pastikan data tetap tersimpan
+        loadProductsFromStorage();
+    });
+</script>
+</body>
+</html>
